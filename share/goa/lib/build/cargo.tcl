@@ -53,8 +53,7 @@ proc build { } {
 	set cmd { }
 	lappend cmd cargo build
 	if {!$debug} {
-		lappend cmd "-r"
-	}
+		lappend cmd "-r" }
 	lappend cmd "--target" x86_64-unknown-freebsd
 	lappend cmd --config target.x86_64-unknown-freebsd.linker="$cross_dev_prefix\gcc"
 	lappend cmd --config profile.release.panic="abort"
