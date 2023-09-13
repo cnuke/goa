@@ -22,6 +22,11 @@ SYMBOLS_NEW := $(addprefix $(ABI_DIR)/,$(addsuffix .symbols.s.new,$(notdir $(SYM
 
 default: $(SYMBOLS_NEW) $(ABIS)
 
+# for GNU Make < 4.4, we need this rule for non-existing .symbols.s files
+SYMBOLS        := $(addprefix $(ABI_DIR)/,$(addsuffix .symbols.s,$(notdir $(SYMBOL_FILES))))
+SYMBOLS_NEXIST := $(filter-out $(wildcard $(SYMBOLS)),$(SYMBOLS))
+$(SYMBOLS_NEXIST): $(ABI_DIR)/%.symbols.s: $(ABI_DIR)/%.symbols.s.new
+
 ASM_SYM_DEPENDENCY := .long \1
 ifeq ($(ARCH),x86_64)
 ASM_SYM_DEPENDENCY := movq \1@GOTPCREL(%rip), %rax
