@@ -47,6 +47,9 @@ if {[info exists warn_strict] && $warn_strict} {
 if {$debug} {
 	lappend cflags -g }
 
+if {$arch == "arm_v8a"} {
+	lappend cflags -mno-outline-atomics
+}
 
 #
 # C++-compiler flags
