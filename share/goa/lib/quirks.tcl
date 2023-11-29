@@ -88,8 +88,8 @@ if {[using_api sdl2]} {
 
 	# bring CMake on the right track to find the headers and library
 	lappend cmake_quirk_args "-DSDL2_INCLUDE_DIR=$sdl2_include_dir"
-	lappend cmake_quirk_args "-DSDL2_LIBRARY:STRING=':sdl2.lib.so'"
-	lappend cmake_quirk_args "-DSDL2_MAIN_LIBRARY:STRING=':sdl2.lib.so'"
+	lappend cmake_quirk_args "-DSDL2_LIBRARY:STRING='$abi_dir/sdl2.lib.so'"
+	lappend cmake_quirk_args "-DSDL2_MAIN_LIBRARY:STRING='$abi_dir/sdl2.lib.so'"
 }
 
 if {[using_api sdl2_mixer]} {
@@ -104,7 +104,7 @@ if {[using_api sdl2_mixer]} {
 
 	# bring CMake on the right track to find the headers and library
 	lappend cmake_quirk_args "-DSDL2_MIXER_INCLUDE_DIR=$sdl2_mixer_include_dir"
-	lappend cmake_quirk_args "-DSDL2_MIXER_LIBRARY:STRING=':sdl2_mixer.lib.so'"
+	lappend cmake_quirk_args "-DSDL2_MIXER_LIBRARY:STRING='$abi_dir/sdl2_mixer.lib.so'"
 }
 
 if {[using_api sdl2_net]} {
@@ -119,7 +119,7 @@ if {[using_api sdl2_net]} {
 
 	# bring CMake on the right track to find the headers and library
 	lappend cmake_quirk_args "-DSDL2_NET_INCLUDE_DIR=$sdl2_net_include_dir"
-	lappend cmake_quirk_args "-DSDL2_NET_LIBRARY:STRING=':sdl2_net.lib.so'"
+	lappend cmake_quirk_args "-DSDL2_NET_LIBRARY:STRING='$abi_dir/sdl2_net.lib.so'"
 }
 
 # Curl
