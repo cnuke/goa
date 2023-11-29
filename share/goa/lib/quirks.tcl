@@ -89,6 +89,7 @@ if {[using_api sdl2]} {
 	# bring CMake on the right track to find the headers and library
 	lappend cmake_quirk_args "-DSDL2_INCLUDE_DIR=$sdl2_include_dir"
 	lappend cmake_quirk_args "-DSDL2_LIBRARY:STRING=':sdl2.lib.so'"
+	lappend cmake_quirk_args "-DSDL2_MAIN_LIBRARY:STRING=':sdl2.lib.so'"
 }
 
 if {[using_api sdl2_mixer]} {
