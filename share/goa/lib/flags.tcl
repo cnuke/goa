@@ -37,7 +37,6 @@ set cflags { }
 lappend cflags -fPIC
 lappend cflags $olevel
 lappend cflags -D__GENODE__
-lappend cflags -std=gnu++20
 
 if {$cc_march != ""} {
 	lappend cflags $cc_march }
@@ -53,6 +52,7 @@ if {$debug} {
 # C++-compiler flags
 #
 set cxxflags $cflags
+lappend cxxflags -std=gnu++20
 
 if {[info exists warn_strict] && $warn_strict} {
 	lappend cxxflags -Wextra -Weffc++ -Werror -Wsuggest-override }
