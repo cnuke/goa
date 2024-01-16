@@ -106,6 +106,14 @@ if {$arch == "x86_64"} {
 	append_include_dir_for_api curl  src lib curl spec 64bit curl
 }
 
+# OpenSSL
+if {$arch == "arm_v8a" || $arch == "riscv" || $arch == "x86_64"} {
+	append_include_dir_for_api openssl src lib openssl spec 64bit }
+
+if {$arch == "arm_v6" || $arch == "arm_v7a" || $arch == "x86_32"} {
+	append_include_dir_for_api openssl src lib openssl spec 32bit }
+
+
 # Genode's posix library
 
 if {[using_api posix]} {
