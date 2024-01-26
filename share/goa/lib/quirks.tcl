@@ -113,6 +113,35 @@ if {$arch == "arm_v8a" || $arch == "riscv" || $arch == "x86_64"} {
 if {$arch == "arm_v6" || $arch == "arm_v7a" || $arch == "x86_32"} {
 	append_include_dir_for_api openssl src lib openssl spec 32bit }
 
+# HoG
+if {[using_api haiku_on_genode]} {
+
+	append_include_dir_for_api haiku_on_genode include headers
+	append_include_dir_for_api haiku_on_genode include headers config
+	append_include_dir_for_api haiku_on_genode include headers haiku
+	append_include_dir_for_api haiku_on_genode include headers haiku interface
+	append_include_dir_for_api haiku_on_genode include headers haiku kernel
+	append_include_dir_for_api haiku_on_genode include headers haiku net
+	append_include_dir_for_api haiku_on_genode include headers haiku support
+	append_include_dir_for_api haiku_on_genode include headers haiku storage
+	append_include_dir_for_api haiku_on_genode include headers posix_overrides_temp
+	append_include_dir_for_api haiku_on_genode include headers private interface
+	append_include_dir_for_api haiku_on_genode include headers private shared
+
+	append_include_dir_for_api haiku_on_genode include kits
+	foreach kit [list app interface locale mail media storage support translation] {
+		append_include_dir_for_api haiku_on_genode include kits $kit
+	}
+	lappend cxxflags -Wno-deprecated-copy
+	lappend cxxflags -Wno-multichar
+	lappend cxxflags -Wno-register
+	lappend cxxflags -Wno-unused-parameter
+	lappend cxxflags -Wno-suggest-override
+	lappend cxxflags -Wno-deprecated-enum-float-conversion
+	# set compat_header "[file join [api_archive_dir haiku_on_genode] include headers build HaikuBuildCompatibility.h]"
+	# lappend cppflags "-include $compat_header"
+	lappend cppflags "-DHoG_GENODE"
+}
 
 # Genode's posix library
 
