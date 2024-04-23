@@ -126,7 +126,6 @@ proc _validate_init_config { config &required_services &provided_services } {
 # This procedure also conducts a couple of sanity checks on the way.
 #
 proc _acquire_services { known_services runtime_file config } {
-	puts $known_services
 	# get required services from runtime file
 	array set required_services { }
 	catch {
