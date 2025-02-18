@@ -518,14 +518,16 @@ proc _instantiate_network { tap_name subnet_id &start_nodes &archives &modules &
 					<service name="Uplink"/>
 					<service name="Nic"/>
 				</provides>
-				<config verbose_domain_state="yes">
+				<config verbose_domain_state="yes" verbose="yes" verbose_packets="yes">
 					<default-policy domain="default"/>
 					<policy label="} $driver_name { -> " domain="uplink"/> } $extra_policies {
-					<domain name="uplink">
+					<domain name="uplink" interface="10.0.137.55/24" gateway="10.0.137.1">
 						<nat domain="default" tcp-ports="1000" udp-ports="1000" icmp-ids="1000"/> } $forward_rules {
 					</domain>
 					<domain name="default" interface="10.0.} $subnet_id {.1/24">
-						<dhcp-server ip_first="10.0.} $subnet_id {.2" ip_last="10.0.} $subnet_id {.253" dns_config_from="uplink"/>
+						<dhcp-server ip_first="10.0.} $subnet_id {.2" ip_last="10.0.} $subnet_id {.253" dns_config_from="uplink">
+							<dns-server ip="8.8.8.8"/>
+						</dhcp-server>
 						<tcp dst="0.0.0.0/0">
 							<permit-any domain="uplink"/>
 						</tcp>
