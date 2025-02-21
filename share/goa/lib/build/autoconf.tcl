@@ -3,6 +3,7 @@ proc create_or_update_build_dir { } {
 
 	mirror_source_dir_to_build_dir
 
+	global arch
 	global build_dir cross_dev_prefix project_name project_dir api_dirs
 	global cppflags cflags cxxflags ldflags ldlibs_common ldlibs_exe
 
@@ -32,11 +33,18 @@ proc create_or_update_build_dir { } {
 		cd $orig_pwd
 	}
 
+	set host "unknown-none-elf"
+	if      {$arch == "x86_64"} {
+		set host "x86_64-pc-elf"
+	else if {$arch == "arm_v8a"} {
+		set host "aarch64-none-elf"
+	}
+
 	set cmd { }
 
 	lappend cmd "./configure"
 	lappend cmd "--prefix" "/"
-	lappend cmd "--host" x86_64-pc-elf
+	lappend cmd "--host" "$host"
 	lappend cmd "CPPFLAGS=$cppflags"
 	lappend cmd "CFLAGS=$cflags"
 	lappend cmd "CXXFLAGS=$cxxflags"
