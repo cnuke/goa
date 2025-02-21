@@ -424,6 +424,15 @@ namespace eval goa {
 			}
 			file copy $file $link_target
 		}
+
+		set api_supplements_file_path [file join $project_dir api_supplements]
+
+		if {![file exists $api_supplements_file_path]} {
+			return }
+
+		foreach file [artifact_file_list_from_list_file $api_supplements_file_path $project_dir] {
+			set link_target [file join $api_dir [file tail $file]]
+			file copy $file $link_target }
 	}
 	
 	
