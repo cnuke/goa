@@ -371,6 +371,8 @@ namespace eval gaol {
 		lappend bwrap_cmd --setenv XDG_RUNTIME_DIR "$run_dir"
 		lappend bwrap_cmd --setenv DISPLAY ":0.0"
 		lappend bwrap_cmd --setenv HOME $::env(HOME)
+		if {[info exists ::env(GPG_TTY)]} {
+			lappend bwrap_cmd --setenv GPG_TTY $::env(GPG_TTY) }
 
 		dict with state {
 			if {!$no_bwrap && [auto_execok "bwrap"] == ""} {
