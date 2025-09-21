@@ -429,8 +429,10 @@ proc validate_archives { archives } {
 #
 # If no version information is available, the original working directory is
 # scanned for corresponding Goa projects.
-proc apply_versions { archive_list } {
+proc apply_versions { unprocessed_archive_list } {
 	global config::version config::versions_from_genode_dir
+
+	set archive_list [process_archive_list $unprocessed_archive_list]
 
 	set versioned_archives { }
 	foreach archive [validate_archives $archive_list] {

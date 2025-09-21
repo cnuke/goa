@@ -209,8 +209,10 @@ namespace eval goa {
 	##
 	# Download archives into depot
 	#
-	proc prepare_depot_with_archives { archive_list } {
+	proc prepare_depot_with_archives { unprocessed_archive_list } {
 		global config::depot_dir
+
+		set archive_list [process_archive_list $unprocessed_archive_list]
 
 		# create list of depot users without duplicates
 		set depot_users { }
@@ -247,8 +249,10 @@ namespace eval goa {
 	##
 	# Try downloading debug archives into depot
 	#
-	proc prepare_depot_with_debug_archives { archive_list } {
+	proc prepare_depot_with_debug_archives { unprocessed_archive_list } {
 		global config::depot_dir
+
+		set archive_list [process_archive_list $unprocessed_archive_list]
 
 		set missing_debug_archives {}
 		foreach archive $archive_list {

@@ -151,6 +151,7 @@ namespace eval goa {
 
 		if {![info exists _used_apis]} {
 			set _used_apis [apply_versions [read_file_content_as_list used_apis]]
+			set _used_apis [process_archive_list $_used_apis]
 			if {[llength $_used_apis] > 0} {
 				diag "used APIs: $_used_apis" }
 		}
