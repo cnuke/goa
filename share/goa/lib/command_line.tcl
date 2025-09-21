@@ -315,7 +315,8 @@ if {$perform(build)} {
 	if {[consume_optional_cmdline_switch "--hrd"]}            { set config::hrd 1 }
 	if {[consume_optional_cmdline_switch "--no-hrd"]}         { set config::hrd 0 }
 
-	set config::olevel [consume_optional_cmdline_arg "--olevel" $config::olevel]
+	set config::olevel     [consume_optional_cmdline_arg "--olevel"     $config::olevel]
+	set config::depot_user [consume_optional_cmdline_arg "--depot-user" $config::depot_user]
 }
 
 if {$perform(export)} {
