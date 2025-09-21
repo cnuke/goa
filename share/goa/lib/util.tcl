@@ -654,6 +654,36 @@ proc api_archive_dir { api_name } {
 }
 
 
+##
+# Replace the wildcard '_' depot user with the configured one
+#
+proc process_archive_list { unprocessed_archive_list } {
+
+	global config::depot_user
+
+	set replace_depot_user "invalid-depot-user"
+	if {[info exists depot_user]} {
+		set replace_depot_user $depot_user
+	}
+
+	set replace_occurred 0
+	set archive_list { }
+	foreach archive $unprocessed_archive_list {
+		if {[regsub {_/} $archive "$replace_depot_user/" archive]} {
+			set replace_occurred 1
+		}
+		lappend archive_list $archive
+	}
+
+	if {$replace_occurred == 1 && $replace_depot_user == "invalid-depot-user"} {
+		exit_with_error "missing mandatory definition of depot user required" \
+		                "for encountered wildcard '_' depot user\n"
+	}
+
+	return $archive_list
+}
+
+
 # Create symlinks for each file found at 'from_dir' in 'to_dir'
 #
 proc symlink_directory_content { file_whitelist from_dir to_dir } {
