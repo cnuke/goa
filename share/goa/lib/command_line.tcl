@@ -53,6 +53,12 @@ if {[lindex $argv 0] == "help"} {
 
 
 #
+# Process -r and flag for later operation
+#
+set recursive_operation [consume_optional_cmdline_switch "-r"]
+
+
+#
 # Handle -C argument, changing the current working directory
 #
 set original_dir [pwd]
@@ -61,11 +67,36 @@ if {$targeted_dir != ""} {
 	cd $targeted_dir }
 unset targeted_dir
 
+
+#
+# Define actions based on the primary command given at the command line
+#
+
+if {[llength $argv] == 0} {
+	exit_with_error "missing command argument" }
+
+set avail_commands [list update-goa archive-versions backtrace import diff build-dir \
+                         build run run-dir export publish add-depot-user bump-version \
+                         extract-abi-symbols versions depot-dir install-toolchain info]
+
+foreach command $avail_commands {
+	set perform($command) 0 }
+
+# consume primary command from the command line
+set command [lindex $argv 0]
+set argv [lrange $argv 1 end]
+
+if {[lsearch $avail_commands $command] == -1} {
+	exit_with_error "unknown command '$command'" }
+
+set perform($command) 1
+
+
 #
 # Search directory tree for project directories
 #
 
-proc goa_project_dirs { } {
+proc goa_project_dirs { recursive_import } {
 
 	#
 	# A project directory must contain an 'import' file, a 'src/' directory,
@@ -73,15 +104,22 @@ proc goa_project_dirs { } {
 	# any directories behind a 'depot/', 'contrib/', 'build/', or 'var/'
 	# directory.
 	#
-	set project_candidates [exec find -L -not -path "*/depot/*" \
-	                             -and -not -path "*/contrib/*" \
-	                             -and -not -path "*/build/*" \
-	                             -and -not -path "*/var/*" \
-	                             -and \( -name import \
-	                                     -or -name src \
-	                                     -or -name pkg \
-	                                     -or -name raw \
-	                                     -or -name index \)]
+	if {$recursive_import} {
+		set project_candidates [exec find -L -not -path "*/depot/*" \
+		                             -and -not -path "*/contrib/*" \
+		                             -and -not -path "*/build/*" \
+		                             -and -not -path "*/var/*" \
+		                             -and -name import]
+	} else {
+		set project_candidates [exec find -L -not -path "*/depot/*" \
+		                             -and -not -path "*/contrib/*" \
+		                             -and -not -path "*/build/*" \
+		                             -and -not -path "*/var/*" \
+		                             -and \( -name src \
+		                                     -or -name pkg \
+		                                     -or -name raw \
+		                                     -or -name index \)]
+	}
 
 	regsub -line -all {(/(src|pkg|raw|import))$} $project_candidates "" project_candidates
 	set project_candidates [lsort -unique $project_candidates]
@@ -105,17 +143,21 @@ source [file join $tool_dir lib config.tcl]
 # If called with '-r' argument, scan current working directory for
 # project directories and call goa for each project
 #
-if {[consume_optional_cmdline_switch "-r"]} {
+if {$recursive_operation} {
 
 	# make sure to populate allowed_paths
 	config::load_privileged_goarc_files
 
-	foreach dir [goa_project_dirs] {
+	set recursive_import $perform(import)
+
+	foreach dir [goa_project_dirs $recursive_import] {
 
 		# assemble command for invoking the per-project execution of goa
 		set cmd { }
 		lappend cmd expect $argv0
 		lappend cmd -C $dir
+
+		lappend cmd $command
 
 		if {$verbose} {
 			lappend cmd --verbose }
@@ -164,29 +206,6 @@ namespace eval config {
 	set cc_march       [consume_optional_cmdline_arg "--cc-march" $cc_march]
 	set cc_cxx_opt_std [consume_optional_cmdline_arg "--cc-cxx-opt-std" $cc_cxx_opt_std]
 }
-
-#
-# Define actions based on the primary command given at the command line
-#
-
-if {[llength $argv] == 0} {
-	exit_with_error "missing command argument" }
-
-set avail_commands [list update-goa archive-versions backtrace import diff build-dir \
-                         build run run-dir export publish add-depot-user bump-version \
-                         extract-abi-symbols versions depot-dir install-toolchain info]
-
-foreach command $avail_commands {
-	set perform($command) 0 }
-
-# consume primary command from the command line
-set command [lindex $argv 0]
-set argv [lrange $argv 1 end]
-
-if {[lsearch $avail_commands $command] == -1} {
-	exit_with_error "unknown command '$command'" }
-
-set perform($command) 1
 
 ##
 # Enable 'dependency' action if 'action' is enabled
