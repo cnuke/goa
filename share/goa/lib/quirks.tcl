@@ -158,3 +158,6 @@ if {[using_api gui_session]} {
 	lappend cxxflags -fno-strict-aliasing
 }
 
+# include last to prevent shadowing of libc header files
+global libgcc_include_dir
+lappend include_dirs $libgcc_include_dir
