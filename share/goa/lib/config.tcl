@@ -375,6 +375,7 @@ namespace eval ::config {
 		variable binary_name
 		variable var_dir
 		variable toolchain_version
+		variable depot_overwrite
 
 		if {$versions_from_genode_dir == ""} { unset versions_from_genode_dir }
 		if {$license                  == ""} { unset license }
