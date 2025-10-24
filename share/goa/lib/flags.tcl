@@ -59,8 +59,9 @@ lappend cflags -g
 lappend cflags -fdebug-prefix-map=$depot_dir=/depot
 
 # on export of dbg archives, replace build dir with depot dir
-if {$debug} {
-	set versioned_archive [goa versioned_project_archive src]
+global perform
+if {$debug && $perform(export)} {
+	set versioned_archive [goa::versioned_project_archive src]
 	lappend cflags -fdebug-prefix-map=$build_dir=/depot/$versioned_archive
 }
 
