@@ -388,7 +388,11 @@ namespace eval goa {
 	
 		if {![info exists archive_version]} {
 			if {[info exists version($archive)]} {
-				set archive_version $version($depot_user/$type/$name) } }
+				set archive_version $version($archive)
+			} elseif {[info exists version(_/$type/$name)]} {
+				set archive_version $version(_/$type/$name)
+			}
+		}
 	
 		if {![info exists archive_version]} {
 			exit_with_error "version for archive $archive undefined\n" \
