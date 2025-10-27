@@ -783,7 +783,7 @@ namespace eval goa {
 
 			# try downloading first
 			if {[try_download_archives [list [apply_arch $versioned_archive $archive_arch]]]} {
-				continue }
+				return }
 
 			# do not continue if archive user does not match the current depot user
 			if { $depot_user != $user } {
@@ -795,7 +795,7 @@ namespace eval goa {
 				
 				# check that the expected version matches the exported version
 				set exported_archive_version [exported_project_archive_version $dir $user/$type/$name]
-				if { "$archive/$exported_archive_version" != "$versioned_archive" } {
+				if { "$exported_archive_version" != "$versioned_archive" } {
 					exit_with_error "unable to export $versioned_archive: project version is $exported_archive_version" }
 
 
@@ -847,7 +847,7 @@ namespace eval goa {
 					if {$dst_dir != "" && ![file exists $dst_dir]} {
 
 						foreach archive_arch $archs {
-							_make_archive_available $versioned_archive $arch }
+							_make_archive_available $versioned_archive $archive_arch }
 
 					} elseif {$dst_dir != "" && [file exists $dst_dir]} {
 
